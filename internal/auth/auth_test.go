@@ -198,12 +198,12 @@ func TestAuthorizeFullFlow(t *testing.T) {
 		gotForm = r.Form
 
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]any{
 			"access_token":  "final-access-token",
 			"refresh_token": "final-refresh-token",
 			"token_type":    "Bearer",
 			"expires_in":    3600,
-		})
+		}))
 	}))
 	defer tokenSrv.Close()
 
